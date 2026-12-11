@@ -149,9 +149,11 @@ lcl up:~/mushr_ws/src/mushr545/agent$ rosrun agent check_run.py 20261210-201654-
 copied 7 run(s) to /home/ee545au26/mushr_ws/src/mushr545/agent/writeup/runs
 
 <!-- An RViz screenshot of the car on a detour around a closed passage. -->
-The RViz screenshots of the car on a detour around a closed passage for both west and east sides of the map can be found in [INSERT DIRECTORY].
-
-
+The RViz screenshots of the car on a detour around a closed passage on the map can be found in the same directory.
+The file name is:
+```
+Q4_1_E2_detour_full.png
+```
 
 ## Q4.2: A failed run
 
