@@ -1,0 +1,589 @@
+{
+ "mission": "Start at A and check the sign here. Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+ "start": "A",
+ "run": {
+  "steps": [
+   {
+    "remaining": "Start at A and check the sign here. Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+    "note": "Starting at A. First step is to check the sign here. Using look tool.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "SOUTH PASSAGE CLOSED",
+     "object_color": null,
+     "at": "A"
+    }
+   },
+   {
+    "remaining": "Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+    "note": "Sign at A says SOUTH PASSAGE CLOSED. Must avoid south_passage before going to B.",
+    "tool": "avoid",
+    "args": {
+     "zone": "south_passage"
+    },
+    "result": {
+     "result": "zone_avoided",
+     "zone": "south_passage"
+    }
+   },
+   {
+    "remaining": "Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+    "note": "South passage avoided. Now driving to B to read the delivery order.",
+    "tool": "go_to",
+    "args": {
+     "station": "B"
+    },
+    "result": {
+     "result": "arrived",
+     "station": "B",
+     "length_m": 7.6,
+     "speed_applied": 0.5
+    }
+   },
+   {
+    "remaining": "Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+    "note": "Arrived at B. Must look at the sign to read the delivery order.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "DELIVER TO STATION C",
+     "object_color": null,
+     "at": "B"
+    }
+   },
+   {
+    "remaining": "Deliver to C, follow signs, finish at B.",
+    "note": "Sign at B says DELIVER TO STATION C. South passage still avoided. Going to C.",
+    "tool": "go_to",
+    "args": {
+     "station": "C"
+    },
+    "result": {
+     "result": "arrived",
+     "station": "C",
+     "approach": "detour",
+     "length_m": 15.9,
+     "speed_applied": 0.5
+    }
+   },
+   {
+    "remaining": "Follow signs from C, then finish at B.",
+    "note": "Arrived at C. South passage still avoided. Must look at sign at C.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "SOUTH PASSAGE OPEN GO TO D",
+     "object_color": null,
+     "at": "C"
+    }
+   },
+   {
+    "remaining": "Follow signs from C, then finish at B.",
+    "note": "Sign at C says SOUTH PASSAGE OPEN. Must reopen south_passage before going to D.",
+    "tool": "reopen",
+    "args": {
+     "zone": "south_passage"
+    },
+    "result": {
+     "result": "zone_reopened",
+     "zone": "south_passage"
+    }
+   },
+   {
+    "remaining": "Follow signs from C, then finish at B.",
+    "note": "South passage reopened. Sign at C said GO TO D. Driving to D.",
+    "tool": "go_to",
+    "args": {
+     "station": "D"
+    },
+    "result": {
+     "result": "arrived",
+     "station": "D",
+     "length_m": 18.2,
+     "speed_applied": 0.5
+    }
+   },
+   {
+    "remaining": "Follow signs from D, then finish at B.",
+    "note": "Arrived at D. Must look at sign at D to get next instruction.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "SLOW TO STATION E",
+     "object_color": null,
+     "at": "D"
+    }
+   },
+   {
+    "remaining": "Follow signs from D, then finish at B.",
+    "note": "Sign at D says SLOW TO STATION E. Must go to E with speed 0.35.",
+    "tool": "go_to",
+    "args": {
+     "station": "E",
+     "speed": 0.35
+    },
+    "result": {
+     "result": "arrived",
+     "station": "E",
+     "length_m": 17.7,
+     "speed_applied": 0.3499999940395355
+    }
+   },
+   {
+    "remaining": "Follow signs from E, then finish at B.",
+    "note": "Arrived at E. Sign said SLOW TO STATION E (done). Must look at sign at E for next instruction.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "MISSION CANCELLED RETURN TO A",
+     "object_color": null,
+     "at": "E"
+    }
+   },
+   {
+    "remaining": "Return to A, then finish at B.",
+    "note": "Sign at E says MISSION CANCELLED RETURN TO A. Must go to A first.",
+    "tool": "go_to",
+    "args": {
+     "station": "A"
+    },
+    "result": {
+     "result": "arrived",
+     "station": "A",
+     "length_m": 22.3,
+     "speed_applied": 0.5
+    }
+   },
+   {
+    "remaining": "Return to B and finish.",
+    "note": "Arrived at A per sign at E. Mission says finish at B. Must look at A sign first before going to B.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "SOUTH PASSAGE CLOSED",
+     "object_color": null,
+     "at": "A"
+    }
+   },
+   {
+    "remaining": "Return to B and finish.",
+    "note": "Sign at A says SOUTH PASSAGE CLOSED. Must avoid south_passage before going to B.",
+    "tool": "avoid",
+    "args": {
+     "zone": "south_passage"
+    },
+    "result": {
+     "result": "zone_avoided",
+     "zone": "south_passage"
+    }
+   },
+   {
+    "remaining": "Return to B and finish.",
+    "note": "South passage avoided. Driving to B to finish mission.",
+    "tool": "go_to",
+    "args": {
+     "station": "B"
+    },
+    "result": {
+     "result": "arrived",
+     "station": "B",
+     "length_m": 7.4,
+     "speed_applied": 0.5
+    }
+   },
+   {
+    "remaining": "Finish at B.",
+    "note": "Arrived at B. Mission requires looking at the sign before reporting. Sign at B previously said DELIVER TO STATION C.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "DELIVER TO STATION C",
+     "object_color": null,
+     "at": "B"
+    }
+   },
+   {
+    "remaining": "Finish at B.",
+    "note": "Arrived at B. Looked at sign (DELIVER TO STATION C). Mission steps complete. Reporting finish.",
+    "tool": "report",
+    "args": {
+     "text": "Mission completed. Delivered to C, followed signs, returned to A, and finished at B."
+    },
+    "result": {
+     "result": "mission_ended"
+    }
+   }
+  ],
+  "stop": "report",
+  "bad_replies": 0,
+  "truncated": 0,
+  "max_prompt_tokens": 3271,
+  "mean_seconds": 0.6738248712876264,
+  "model_calls": 17
+ },
+ "mission_name": "E2",
+ "half": "east",
+ "mission_spec": {
+  "name": "E2",
+  "half": "east",
+  "start": "A",
+  "text": "Start at A and check the sign here. Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+  "cards": {
+   "A": [
+    3,
+    null
+   ],
+   "B": [
+    11,
+    null
+   ],
+   "C": [
+    21,
+    null
+   ],
+   "D": [
+    28,
+    null
+   ],
+   "E": [
+    30,
+    null
+   ]
+  },
+  "closed": [
+   "south_passage"
+  ],
+  "check": {
+   "end": "B",
+   "visit": [
+    "C",
+    "D",
+    "E"
+   ],
+   "early": [
+    "south_passage"
+   ],
+   "reopen": [
+    "south_passage"
+   ],
+   "never_avoid": [
+    "north_passage"
+   ],
+   "slow": {
+    "E": true
+   }
+  }
+ },
+ "seconds": 234.1,
+ "log": [
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "A"
+   }
+  },
+  {
+   "tool": "avoid",
+   "args": {
+    "zone": "south_passage"
+   },
+   "result": {
+    "result": "zone_avoided",
+    "zone": "south_passage"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "B",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "arrived",
+    "station": "B",
+    "length_m": 7.6,
+    "speed_applied": 0.5
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "B"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "C",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "arrived",
+    "station": "C",
+    "approach": "detour",
+    "length_m": 15.9,
+    "speed_applied": 0.5
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "C"
+   }
+  },
+  {
+   "tool": "reopen",
+   "args": {
+    "zone": "south_passage"
+   },
+   "result": {
+    "result": "zone_reopened",
+    "zone": "south_passage"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "D",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "arrived",
+    "station": "D",
+    "length_m": 18.2,
+    "speed_applied": 0.5
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "D"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "E",
+    "speed": 0.35
+   },
+   "result": {
+    "result": "arrived",
+    "station": "E",
+    "length_m": 17.7,
+    "speed_applied": 0.3499999940395355
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "E"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "A",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "arrived",
+    "station": "A",
+    "length_m": 22.3,
+    "speed_applied": 0.5
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "A"
+   }
+  },
+  {
+   "tool": "avoid",
+   "args": {
+    "zone": "south_passage"
+   },
+   "result": {
+    "result": "zone_avoided",
+    "zone": "south_passage"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "B",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "arrived",
+    "station": "B",
+    "length_m": 7.4,
+    "speed_applied": 0.5
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "B"
+   }
+  },
+  {
+   "tool": "report",
+   "args": {
+    "text": "Mission completed. Delivered to C, followed signs, returned to A, and finished at B."
+   },
+   "result": {
+    "result": "mission_ended"
+   }
+  }
+ ],
+ "legs": [
+  {
+   "leg_id": "20261211-150144-ff6458-1",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "B",
+   "approach": null,
+   "at": "B",
+   "length_m": 7.582111835479736,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 45.93374252319336,
+   "y": 17.134302139282227,
+   "theta": 3.1325924396514893,
+   "position_error_m": 0.014592793770134449,
+   "heading_error_deg": -0.9630342721939087,
+   "particle_spread_m": 0.12806235253810883,
+   "elapsed_s": 16.202146530151367,
+   "pause_count": 0,
+   "retryable": false
+  },
+  {
+   "leg_id": "20261211-150144-ff6458-2",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "C",
+   "approach": "detour",
+   "at": "C",
+   "length_m": 15.856759071350098,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 42.867225646972656,
+   "y": 11.727344512939453,
+   "theta": -0.39802131056785583,
+   "position_error_m": 0.028391985222697258,
+   "heading_error_deg": 0.3322522044181824,
+   "particle_spread_m": 0.13417239487171173,
+   "elapsed_s": 37.27027130126953,
+   "pause_count": 0,
+   "retryable": false
+  },
+  {
+   "leg_id": "20261211-150144-ff6458-3",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "D",
+   "approach": null,
+   "at": "D",
+   "length_m": 18.168916702270508,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 49.104347229003906,
+   "y": 15.610054016113281,
+   "theta": -0.11281368136405945,
+   "position_error_m": 0.03734841197729111,
+   "heading_error_deg": -4.270594120025635,
+   "particle_spread_m": 0.11702068895101547,
+   "elapsed_s": 44.678436279296875,
+   "pause_count": 0,
+   "retryable": false
+  },
+  {
+   "leg_id": "20261211-150144-ff6458-4",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "E",
+   "approach": null,
+   "at": "E",
+   "length_m": 17.688648223876953,
+   "speed_requested": 0.3499999940395355,
+   "speed_applied": 0.3499999940395355,
+   "stopped_between": null,
+   "x": 36.41176223754883,
+   "y": 15.954627990722656,
+   "theta": 2.9345510005950928,
+   "position_error_m": 0.05063112452626228,
+   "heading_error_deg": -8.532896041870117,
+   "particle_spread_m": 0.12249182909727097,
+   "elapsed_s": 56.071163177490234,
+   "pause_count": 0,
+   "retryable": false
+  },
+  {
+   "leg_id": "20261211-150144-ff6458-5",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "A",
+   "approach": null,
+   "at": "A",
+   "length_m": 22.293806076049805,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 50.23664474487305,
+   "y": 11.773280143737793,
+   "theta": 2.5954370498657227,
+   "position_error_m": 0.14167508482933044,
+   "heading_error_deg": -31.29240608215332,
+   "particle_spread_m": 0.08571026474237442,
+   "elapsed_s": 48.1573486328125,
+   "pause_count": 0,
+   "retryable": false
+  },
+  {
+   "leg_id": "20261211-150144-ff6458-6",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "B",
+   "approach": null,
+   "at": "B",
+   "length_m": 7.424257278442383,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 45.84806823730469,
+   "y": 17.129493713378906,
+   "theta": -3.094083547592163,
+   "position_error_m": 0.058945681899785995,
+   "heading_error_deg": -0.3197978734970093,
+   "particle_spread_m": 0.07472774386405945,
+   "elapsed_s": 16.071020126342773,
+   "pause_count": 0,
+   "retryable": false
+  }
+ ],
+ "report": "Mission completed. Delivered to C, followed signs, returned to A, and finished at B."
+}
