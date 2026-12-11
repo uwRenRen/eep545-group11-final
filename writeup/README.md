@@ -136,7 +136,18 @@ stop: report   report: Arrived at station E.
 <!-- Paste the check_run.py --table output for at least two runs each of W1 and
 E2 (their files copied to writeup/runs/ with --copy). -->
 
+lcl up:~/mushr_ws/src/mushr545/agent/results$ rosrun agent check_run.py 20261210-201654-b6b01a 20261210-202715-a7a8b1 20261210-203440-e90f79 20261210-203939-bacb0d --table --copy $(rospack find agent)/writeup/runs
+| mission | run id | result | legs | time |
+|---|---|---|---|---|
+| W1 | 20261210-201654-b6b01a | PASS | 5 | 4:52 |
+| W1 | 20261210-202715-a7a8b1 | PASS | 5 | 4:51 |
+| E2 | 20261210-203440-e90f79 | PASS | 6 | 4:06 |
+| E2 | 20261210-203939-bacb0d | PASS | 6 | 3:54 |
+copied 4 run(s) to /home/ee545au26/mushr_ws/src/mushr545/agent/writeup/runs
+
+
 <!-- An RViz screenshot of the car on a detour around a closed passage. -->
+The RViz screenshots of the car on a detour around a closed passage for both west and east sides of the map can be found in [INSERT DIRECTORY].
 
 ## Q4.2: A failed run
 
