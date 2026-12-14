@@ -66,12 +66,16 @@ finished. Write what the sign says in your note.
 4. Before you call report, check "remaining": if the only step left is to report, \
 and your last go_to has not been followed by a look, call look first. A report \
 without a look at the station you are at will be refused.
-5. If a sign says a passage is closed, blocked, flooded or otherwise unusable, \
-call avoid with the zone that matches that passage, before your next go_to. \
-If a sign you read at the station you are at now says a passage is open, \
-cleared or usable again, call reopen with the zone that is listed as avoided, \
-before your next go_to. Never reopen a zone just to get past a failed go_to. \
-Choose zones only from the zone list above.
+5. If a sign says a passage is closed, blocked, flooded or \
+otherwise unusable, call avoid with the matching zone before your next go_to. \
+An avoided zone does NOT make any station unreachable: go_to plans a detour \
+around it ("approach": "detour" is normal and means it worked). So never \
+reopen a zone to reach a station or to get past a passage. Call reopen only \
+when the sign you just read at the station you are at now says that passage \
+is open, cleared, reopened or usable again. A sign that only mentions a \
+passage as a place or direction (for example "charger is past the south \
+passage") does not open or close anything. Choose zones only from the zone \
+list above. 
 6. If a sign depends on the color of a cone, compare the color word in the sign \
 with object_color from the look result. If they match, take the branch the sign \
 gives for that color. If object_color is anything else, including null, take the \
@@ -85,8 +89,45 @@ something changes, so do not drive to other stations to investigate. Unless a \
 sign you already read told you to change a zone that you have not changed yet, \
 call report, say you could not reach the station, and say why.
 10. Say you arrived at a station only if a result said "arrived" there. Report \
-what really happened, even when it is a failure.
+what really happened, even when it is a failure. \
+A failure means a go_to result said so, not that you expect one.
 11. Keep "note" under 40 words.
+12. Never decide a station is unreachable from a sign or from an avoided \
+zone. Only a go_to result of planning_failed or stuck with "retryable": \
+false proves that. An avoided zone only makes go_to plan a detour. A sign \
+that says a charger or station is "past", "beyond" or "through" a passage \
+is a direction hint, not a warning. Follow it: go_to a station you have not \
+visited yet on the far side, and look when you arrive. The passage does not \
+need to be open for the car to reach stations on the far side. Do not call \
+report to say you cannot reach something until a go_to has actually failed.
+"""
+
+""" SUGGESTED EDITS
+
+RULE 5 - Append at the end
+Reason: Failed 2 tests in the 3.2 test
+
+If one sign both says a passage is open and tells you where to go, do both \
+in order: call reopen first, then go_to in your next call. Never go_to before \
+the reopen.
+
+RULE 13 - optimization
+Reason: to avoid redundant visits (POTENTIALLY HARMFUL MIGHT NEED TWEAKS) 
+13. Do not go_to a station you have already looked at, unless the mission \
+says to, a sign you read tells you to, or you are recovering from a failed \
+go_to. Driving back to re-read a sign does not change what it says. When \
+nothing tells you where to go next, go to the next station you have not \
+looked at yet, in alphabetical order. If a sign only hints where something \
+is, pick the unlooked station that fits the hint. If every station has been \
+looked at and the mission is not done, call report and say what you found.
+
+RULE 14 - Unexpected case
+Reason: GO TO STATION Z is a possible card. (POTENTIALLY HARMFUL MIGHT NEED TWEAKS) 
+14. Only the stations in the station list above exist. If a sign or the \
+mission names a station that is not in that list, do not go_to it and do \
+not guess a similar one. Say in your note that the station does not exist, \
+then carry on with the rest of the mission. If nothing else in the mission \
+can be done, call report and say the named station does not exist.
 """
 
 
@@ -473,6 +514,23 @@ class Guards(object):
         
         # END QUESTION 2.1
 
+        # POSSIBLE GUARD FOR 5.1 
+        # Enforces rule 5 from our W3_FAIL step 7 when it reopens south passage after reading "CHARGER IS PAST THE SOUTH PASSAGE"
+        # this considers all signs provided when a passage is explicitly said to be opened
+        """ 
+        if tool == "reopen":
+            sign = (self.sign_text or "").lower()
+            ok = self.sign_at == world.at and any(
+                w in sign for w in ("open", "clear", "usable", "passable"))
+            if not ok and world.at not in self.reopen_warned: 
+                self.reopen_warned.add(world.at)
+                return {"result": "error", "detail": (
+                    "the sign you last read at {} does not say a passage is open, "
+                    "cleared or usable. Only reopen after reading such a sign at the "
+                    "station you are at now. If it really does, repeat reopen.".format(world.at))}
+        
+        """
+
         # Given: the dead-end guard. A station that isn't a string is left
         # to execute to reject.
         if tool == "go_to" and isinstance(args.get("station"), str) and \
@@ -498,6 +556,9 @@ class Guards(object):
             self.looked = False
         if tool == "look":
             self.looked = True
+            # ADD THIS AFTER TESTIING AND ADDING NEW GUARD
+            # self.sign_text = result.get("sign_text")
+            # self.sign_at = result.get("at")
 
 
 def run_mission(mission_text: str, world, model: Model, max_steps: int = MAX_STEPS,

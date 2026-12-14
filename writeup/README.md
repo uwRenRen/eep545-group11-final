@@ -80,7 +80,6 @@ lcl up:~/mushr_ws/src/mushr545/agent/writeup$ rosrun agent run_eval.py --compare
 | h_distractor | - | - | 5/5 | 5/5 |
 | **ALL** | **110/150** | **150/150** | **42/50** | **50/50** |
 
-
 <!-- Two rules you added. For each: the rule, and the --show --mission output of
 the failure that motivated it. -->
 Two added rules:
