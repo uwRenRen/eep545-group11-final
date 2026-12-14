@@ -11,7 +11,7 @@ submission zip, and staff rerun the tools on those files.
 
 <!-- Paste what floor_reads.py --compare reads_first.json reads_final.json prints
 (writeup/results/). -->
-lcl dwn:~/mushr_ws/src/mushr545/agent/src/agent$ rosrun agent floor_reads.py --compare reads_first.json reads_final.json
+lcl up:~/mushr_ws/src/mushr545/agent/writeup$ rosrun agent floor_reads.py --compare reads_first.json reads_final.json
 | | reads_first | reads_final |
 |---|---|---|
 | text right | 126/126 (100%) | 126/126 (100%) |
@@ -53,7 +53,7 @@ Two misreads from the reads_first:
 
 <!-- Paste the run_eval.py --compare table for main_first, main_final,
 holdout_first and holdout_final (writeup/results/). -->
-lcl dwn:~/mushr_ws/src/mushr545/agent/src/agent$ rosrun agent run_eval.py --compare main_first.jsonl main_final.jsonl holdout_first.jsonl holdout_final.jsonl
+lcl up:~/mushr_ws/src/mushr545/agent/writeup$ rosrun agent run_eval.py --compare main_first.jsonl main_final.jsonl holdout_first.jsonl holdout_final.jsonl
 | mission | main_first | main_final | holdout_first | holdout_final |
 |---|---|---|---|---|
 | chain | 15/15 | 15/15 | - | - |
