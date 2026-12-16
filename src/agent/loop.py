@@ -503,7 +503,6 @@ def position(world):
             *between)
     return world.at
 
-
 class Guards(object):
     """Plain code that refuses calls the model shouldn't make, and says why.
 
@@ -554,12 +553,6 @@ class Guards(object):
         
         # END QUESTION 2.1
 
-        # GUARD FOR QUESTION 5.1 
-
-        ## PUT THE OPTIONAL GUARD HERE
-
-        # END QUESTION 5.1
-
         # Given: the dead-end guard. A station that isn't a string is left
         # to execute to reject.
         if tool == "go_to" and isinstance(args.get("station"), str) and \
@@ -585,10 +578,7 @@ class Guards(object):
             self.looked = False
         if tool == "look":
             self.looked = True
-            # ADD THIS AFTER TESTIING AND ADDING NEW GUARD
-            # self.sign_text = result.get("sign_text")
-            # self.sign_at = result.get("at")
-
+    
 
 def run_mission(mission_text: str, world, model: Model, max_steps: int = MAX_STEPS,
                 style: str = "split",
