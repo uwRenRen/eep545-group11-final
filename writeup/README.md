@@ -1,6 +1,10 @@
 # Final project writeup
 
-Team members:
+Team members: 
+- Renzoserg Aquino
+- Franky (Yu-Wei) Lin
+- Eva Cristina Beltran Reyes
+- Kyuwon Tony Kim
 
 Answer each item below; the handout's Deliverables section says what each needs.
 Put figures (screenshots) in this folder and link them, e.g. `![detour](detour.png)`.
@@ -148,7 +152,7 @@ lcl up:~/mushr_ws/src/mushr545/agent$ rosrun agent check_run.py 20261210-201654-
 copied 7 run(s) to /home/ee545au26/mushr_ws/src/mushr545/agent/writeup/runs
 
 <!-- An RViz screenshot of the car on a detour around a closed passage. -->
-The RViz screenshots of the car on a detour around a closed passage on the map can be found in the same directory.
+The RViz screenshots of the car on a ![detour](Q4_1_E2_detour_full.png) around a closed passage on the map can be found in the same directory.
 The file name is:
 ```
 Q4_1_E2_detour_full.png
@@ -272,6 +276,11 @@ So we would only run it with someone holding the R1 bumper, ready to pick up the
 with the run and its car log in writeup/runs. Upload the video to Canvas. -->
 Our combined video including our successful run through the laptop screen and the in person recording was attached with the submission in Canvas. 
 
+Here is our final run id:
+```
+20261215-185915-199b4c
+```
+
 **Please refer to the following video file:**
 ```
 EE545 Final Submission.mp4
@@ -298,6 +307,12 @@ We ended up with 3 extra custom missions: E3, E4/E4b (alternatively W4/W4b in ca
 - E4/W4 and its alternative counterpart were variants of E1 and E1b 
 
 The purpose of E3 was to test out the more odd wordings such as "OPERATOR UPDATE NEW MISSION GO TO E" or "STOP HERE", as mentioned in our previous answers. 
+
+We have included pass logs for our custom missions in the same directory as this file. 
+- ![E3 PASS](E3_PASS_(CUSTOM).txt)
+- ![E4 PASS](E4_PASS_(CUSTOM).txt)
+- ![E4b PASS](E4b_PASS_(CUSTOM).txt)
+- ![W4 PASS](W4_PASS_(CUSTOM).txt)
 
 The purpose of E4/W4 is to handle other colours such as blue and green, along with more odd signs such as "WET FLOOR" which was hard to predict before running it. 
 
