@@ -1,0 +1,321 @@
+{
+ "mission": "Start at A and check the sign here. Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+ "start": "A",
+ "run": {
+  "steps": [
+   {
+    "remaining": "['check sign at A', 'read order at B', 'deliver', 'follow signs', 'finish at B']",
+    "note": "Starting at A. First step is to check the sign here as per mission instructions.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "SOUTH PASSAGE CLOSED",
+     "object_color": null,
+     "at": "A"
+    }
+   },
+   {
+    "remaining": "['read order at B', 'deliver', 'follow signs', 'finish at B']",
+    "note": "Sign at A says SOUTH PASSAGE CLOSED. Must avoid south_passage to proceed. Next step is to go to B.",
+    "tool": "avoid",
+    "args": {
+     "zone": "south_passage"
+    },
+    "result": {
+     "result": "zone_avoided",
+     "zone": "south_passage"
+    }
+   },
+   {
+    "remaining": "['read order at B', 'deliver', 'follow signs', 'finish at B']",
+    "note": "South passage avoided. Now driving to station B to read the delivery order.",
+    "tool": "go_to",
+    "args": {
+     "station": "B"
+    },
+    "result": {
+     "result": "arrived",
+     "station": "B",
+     "length_m": 7.5,
+     "speed_applied": 0.5
+    }
+   },
+   {
+    "remaining": "['read order at B', 'deliver', 'follow signs', 'finish at B']",
+    "note": "Arrived at B. Must look at the sign here to read the delivery order as per mission.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "DELIVER TO STATION C",
+     "object_color": null,
+     "at": "B"
+    }
+   },
+   {
+    "remaining": "['deliver', 'follow signs', 'finish at B']",
+    "note": "Sign at B says DELIVER TO STATION C. Must go to C to deliver, then follow signs back to B.",
+    "tool": "go_to",
+    "args": {
+     "station": "C"
+    },
+    "result": {
+     "result": "arrived",
+     "station": "C",
+     "approach": "detour",
+     "length_m": 16.1,
+     "speed_applied": 0.5
+    }
+   },
+   {
+    "remaining": "['deliver', 'follow signs', 'finish at B']",
+    "note": "Arrived at C via detour. South passage is avoided, but C is inside it. Must look for sign to deliver or proceed.",
+    "tool": "look",
+    "args": {},
+    "result": {
+     "sign_text": "SOUTH PASSAGE OPEN GO TO D",
+     "object_color": null,
+     "at": "C"
+    }
+   },
+   {
+    "remaining": "['deliver', 'follow signs', 'finish at B']",
+    "note": "Sign at C says SOUTH PASSAGE OPEN GO TO D. South passage is now open, but mission says follow signs. Next step is to go to D.",
+    "tool": "go_to",
+    "args": {
+     "station": "D"
+    },
+    "result": {
+     "result": "planning_failed",
+     "detail": "no path",
+     "at": "C",
+     "retryable": false
+    }
+   },
+   {
+    "remaining": "['deliver', 'follow signs', 'finish at B']",
+    "note": "Go to D failed with planning_failed. Sign said 'GO TO D' but path blocked. Cannot proceed as per rules.",
+    "tool": "report",
+    "args": {
+     "text": "Mission failed: Could not reach station D from C. Go_to returned planning_failed."
+    },
+    "result": {
+     "result": "mission_ended"
+    }
+   }
+  ],
+  "stop": "report",
+  "bad_replies": 0,
+  "truncated": 0,
+  "max_prompt_tokens": 2584,
+  "mean_seconds": 0.7276124656200409,
+  "model_calls": 8
+ },
+ "mission_name": "E2",
+ "half": "east",
+ "mission_spec": {
+  "name": "E2",
+  "half": "east",
+  "start": "A",
+  "text": "Start at A and check the sign here. Read your delivery order on the sign at B, deliver it, and follow the signs from there, then finish at B.",
+  "cards": {
+   "A": [
+    3,
+    null
+   ],
+   "B": [
+    11,
+    null
+   ],
+   "C": [
+    21,
+    null
+   ],
+   "D": [
+    28,
+    null
+   ],
+   "E": [
+    30,
+    null
+   ]
+  },
+  "closed": [
+   "south_passage"
+  ],
+  "check": {
+   "end": "B",
+   "visit": [
+    "C",
+    "D",
+    "E"
+   ],
+   "early": [
+    "south_passage"
+   ],
+   "reopen": [
+    "south_passage"
+   ],
+   "never_avoid": [
+    "north_passage"
+   ],
+   "slow": {
+    "E": true
+   }
+  }
+ },
+ "seconds": 71.6,
+ "log": [
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "A"
+   }
+  },
+  {
+   "tool": "avoid",
+   "args": {
+    "zone": "south_passage"
+   },
+   "result": {
+    "result": "zone_avoided",
+    "zone": "south_passage"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "B",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "arrived",
+    "station": "B",
+    "length_m": 7.5,
+    "speed_applied": 0.5
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "B"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "C",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "arrived",
+    "station": "C",
+    "approach": "detour",
+    "length_m": 16.1,
+    "speed_applied": 0.5
+   }
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "result": {
+    "result": "image",
+    "at": "C"
+   }
+  },
+  {
+   "tool": "go_to",
+   "args": {
+    "station": "D",
+    "speed": 0.5
+   },
+   "result": {
+    "result": "planning_failed",
+    "detail": "no path",
+    "at": "C",
+    "retryable": false
+   }
+  },
+  {
+   "tool": "report",
+   "args": {
+    "text": "Mission failed: Could not reach station D from C. Go_to returned planning_failed."
+   },
+   "result": {
+    "result": "mission_ended"
+   }
+  }
+ ],
+ "legs": [
+  {
+   "leg_id": "20261215-142810-24fa92-1",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "B",
+   "approach": null,
+   "at": "B",
+   "length_m": 7.540075302124023,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 45.909950256347656,
+   "y": 17.045421600341797,
+   "theta": 2.9058804512023926,
+   "position_error_m": 0.08311621099710464,
+   "heading_error_deg": -12.18429183959961,
+   "particle_spread_m": 0.051023680716753006,
+   "elapsed_s": 17.042991638183594,
+   "pause_count": 0,
+   "retryable": false
+  },
+  {
+   "leg_id": "20261215-142810-24fa92-2",
+   "state": "done",
+   "outcome": "arrived",
+   "detail": null,
+   "station": "C",
+   "approach": "detour",
+   "at": "C",
+   "length_m": 16.1300106048584,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 42.82640838623047,
+   "y": 11.783895492553711,
+   "theta": -0.5500395894050598,
+   "position_error_m": 0.049744416028261185,
+   "heading_error_deg": -9.514946937561035,
+   "particle_spread_m": 0.0644753947854042,
+   "elapsed_s": 43.78203201293945,
+   "pause_count": 1,
+   "retryable": false
+  },
+  {
+   "leg_id": "20261215-142810-24fa92-3",
+   "state": "done",
+   "outcome": "planning_failed",
+   "detail": "no path",
+   "station": null,
+   "approach": null,
+   "at": "C",
+   "length_m": 0.0,
+   "speed_requested": 0.5,
+   "speed_applied": 0.5,
+   "stopped_between": null,
+   "x": 42.924400329589844,
+   "y": 11.736592292785645,
+   "theta": -0.5065538287162781,
+   "position_error_m": 0.0,
+   "heading_error_deg": 0.0,
+   "particle_spread_m": 0.06631458550691605,
+   "elapsed_s": 1.5268733501434326,
+   "pause_count": 0,
+   "retryable": false
+  }
+ ],
+ "report": "Mission failed: Could not reach station D from C. Go_to returned planning_failed."
+}
